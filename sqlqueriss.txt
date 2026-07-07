@@ -1,0 +1,63 @@
+show databases;
+
+create database Showroom;
+use Showroom;
+create table Bikes(Name varchar(50), Veriant varchar(50), avg int, price int);
+desc Bikes;
+insert into Bikes values ('FZ-S', 'Top', 55, 155000), 
+                         ('Platina', 'ABS', 85, 109000),
+                         ('Spender', 'Top', 75, 105000),
+                         ('MT', 'Top', 45, 195000),
+                         ('Hunter', 'base', 46, 175000),
+                         ('Duke', 'Top', 50, 165000),
+                         ('KTM', 'Top', 43, 185000),
+                         ('Bullet', 'Top', 35, 355000),
+                         ('Activa', 'base', 55, 111000),
+                         ('Jupiter', 'Top', 49, 105000);
+                         
+select * from Bikes;
+select Name from Bikes;
+select  Name ,avg, price from Bikes ;
+select * from Bikes where price > 150000;
+select * from Bikes where price < 150000;
+select * from Bikes where price = 155000;
+select * from Bikes where price > 150000;
+select   Name ,price ,avg from Bikes where avg >= 50;
+select   Name ,price ,avg from Bikes where avg <=50;
+
+# update queary 
+UPDATE Bikes SET price = price + 13000 WHERE Name = 'Duke';
+select * from Bikes;
+
+# add one more table in last 
+ alter table Bikes add column Rating int after price;
+ select * from Bikes;
+ UPDATE Bikes SET Rating = 4 WHERE Name = 'FZ-S';
+UPDATE Bikes SET Rating = 5 WHERE Name = 'Platina';
+UPDATE Bikes SET Rating = 4 WHERE Name = 'Spender';
+UPDATE Bikes SET Rating = 5 WHERE Name = 'MT';
+UPDATE Bikes SET Rating = 4 WHERE Name = 'Hunter';
+UPDATE Bikes SET Rating = 3 WHERE Name = 'Duke';
+UPDATE Bikes SET Rating = 4 WHERE Name = 'KTM';
+UPDATE Bikes SET Rating = 5 WHERE Name = 'Bullet';
+UPDATE Bikes SET Rating = 4 WHERE Name = 'Activa';
+UPDATE Bikes SET Rating = 4 WHERE Name = 'Jupiter';
+
+ alter table Bikes add column ID int NOT NULL AUTO_INCREMENT PRIMARY KEY FIRST;
+ select * from Bikes;
+ 
+# rename the column name
+ALTER TABLE Bikes RENAME COLUMN review TO Rating;
+
+# find the uniqe name using like keyword
+SELECT * FROM Bikes WHERE Name LIKE 'D%';
+SELECT * FROM Bikes WHERE Name LIKE '%a';
+SELECT * FROM Bikes WHERE Name LIKE '__a%';
+
+
+# delete table data
+delete from Bikes where id =6;
+
+delete from Bikes;
+
+ select * from Bikes;
